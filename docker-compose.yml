@@ -1,0 +1,56 @@
+# meai — docker compose
+#
+#   docker compose build
+#   docker compose run --rm meai doctor
+#   docker compose run --rm meai fetch all          # download models into ./models
+#   docker compose run --rm meai run /app/data/incoming/meeting.wav --docs /app/data/incoming/docs
+#   docker compose run --rm -it meai chat
+#
+# Model weights live in ./models on the host and are mounted in. They are
+# deliberately NOT baked into the image: 8 GB of GGUF in a layer makes the
+# image unpullable, and weights version on a different cadence than code.
+
+services:
+  meai:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      args:
+        # Narrow this to just your GPU's architecture for a much faster build.
+        #   75 = Turing (GTX 1660 Super, RTX 20xx)   86 = Ampere (RTX 30xx)
+        #   89 = Ada (RTX 40xx)                      120 = Blackwell (RTX 50xx)
+        CUDA_ARCHS: "75;86;89;120"
+    image: meai:latest
+
+    # --- GPU -------------------------------------------------------------
+    # Requires the NVIDIA Container Toolkit on the host.
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+        limits:
+          # System RAM, NOT VRAM. llama.cpp holds every layer that does not fit
+          # in VRAM here. See INSTRUCTIONS.md 'Memory requirements' — 8 GB is
+          # the floor for the default profile, 12 GB is comfortable.
+          memory: 12G
+
+    environment:
+      MEAI_PROFILE: target_1660s
+      # Needed only for stage 2 (speaker diarization). Everything else runs
+      # without it. Put it in a .env file next to this one; never commit it.
+      HF_TOKEN: ${HF_TOKEN:-}
+
+    volumes:
+      - ./models:/app/models          # weights (~8 GB, downloaded once)
+      - ./data:/app/data              # transcripts, index, logs, your audio
+      - ./profiles:/app/profiles:ro   # tweak profiles without rebuilding
+
+    # Interactive chat needs a TTY.
+    stdin_open: true
+    tty: true
+
+    # An OOM kill inside a long meeting should not silently restart forever.
+    restart: "no"

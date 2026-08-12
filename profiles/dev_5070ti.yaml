@@ -1,0 +1,103 @@
+# Dev machine profile — RTX 5070 Ti, 16 GB, Blackwell (sm_120).
+#
+# READ THIS BEFORE USING IT.
+#
+# Same models, same quantisation, same context sizes as the target profile.
+# The ONLY differences are `n_gpu_layers` (everything fits on the GPU here, so
+# iteration is faster) and `enforce_vram_ceiling: false`.
+#
+# A green test run under this profile proves nothing about the GTX 1660 Super.
+# It is a stopwatch, not a safety net. Before you believe a stage works, run it
+# under `target_1660s` — which is the default, so you have to go out of your
+# way to end up here.
+#
+# To get dev-card speed *and* the 6 GB constraint enforced, use:
+#   meai <stage> --profile dev_5070ti --simulate-6gb
+# which caps the CUDA allocator at the target budget and clamps n_gpu_layers
+# back to the target profile's values.
+
+name: dev_5070ti
+description: "RTX 5070 Ti, 16GB, Blackwell — faster iteration only, NOT a validation target"
+
+vram_budget_mb: 5600          # unchanged: still the number that matters
+enforce_vram_ceiling: false   # ...but not enforced here; use --simulate-6gb
+cuda_device: 0
+
+transcribe:
+  model: KBLab/kb-whisper-medium
+  compute_type: int8
+  device: cuda
+  language: sv
+  beam_size: 5
+  vad_filter: true
+  batch_size: 1
+  condition_on_previous_text: false
+  word_timestamps: true
+  peak_vram_mb: 3400
+
+diarize:
+  pipeline: pyannote/speaker-diarization-3.1
+  device: cuda
+  min_speakers: null
+  max_speakers: null
+  merge_gap_s: 1.5
+  peak_vram_mb: 2600
+
+correct:
+  llm:
+    model_file: models/llm/Qwen3-8B-Q4_K_M.gguf
+    n_gpu_layers: 99          # <-- the only real difference
+    ctx_size: 8192
+    threads: 8
+    temperature: 0.25
+    top_p: 0.9
+    cache_type_k: q8_0
+    cache_type_v: q8_0
+    flash_attn: auto
+    enable_thinking: false
+    peak_vram_mb: 7000
+  chunk_chars: 3000
+  overlap_chars: 400
+  max_new_tokens: 2048
+  write_audit_log: true
+
+ingest:
+  vlm:
+    enabled: true             # affordable here; still off on the target
+    model_file: models/vlm/Qwen2-VL-2B-Instruct-Q4_K_M.gguf
+    mmproj_file: models/vlm/mmproj-Qwen2-VL-2B-Instruct-f16.gguf
+    n_gpu_layers: 99
+    ctx_size: 4096
+    peak_vram_mb: 3200
+  max_sheet_rows: 5000
+
+index:
+  embed_model: intfloat/multilingual-e5-base
+  embed_device: cpu
+  embed_batch_size: 32
+  chunk_chars: 1200
+  chunk_overlap: 200
+  top_k: 6
+  peak_vram_mb: 0
+
+chat:
+  llm:
+    model_file: models/llm/Qwen3-8B-Q4_K_M.gguf
+    n_gpu_layers: 99          # <-- the only real difference
+    ctx_size: 32768
+    threads: 8
+    temperature: 0.2
+    top_p: 0.9
+    cache_type_k: q8_0
+    cache_type_v: q8_0
+    flash_attn: auto
+    enable_thinking: false
+    peak_vram_mb: 9000
+  host: 127.0.0.1
+  port: 8127
+  cache_reuse: 256
+  keep_slot: 0
+  max_answer_tokens: 1024
+  startup_timeout_s: 600
+  request_timeout_s: 900
+  debug_retrieval: false

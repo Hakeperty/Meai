@@ -1,0 +1,102 @@
+# THE REAL CONSTRAINT. Default profile for every command and every test.
+#
+# GTX 1660 Super — 6 GB VRAM, Turing (compute 7.5), no Tensor Cores.
+# 32 GB system RAM is the headroom that makes an 8B model viable at all.
+#
+# Every number here is chosen to fit 6 GB. If you raise one, run
+#   meai doctor --profile target_1660s
+# afterwards and check the per-stage peak VRAM still lands under budget.
+
+name: target_1660s
+description: "GTX 1660 Super, 6GB, Turing sm_75 — the machine this must actually run on"
+
+# 6144 MB card minus what the desktop/compositor already holds.
+vram_budget_mb: 5600
+enforce_vram_ceiling: true
+cuda_device: 0
+
+transcribe:
+  model: KBLab/kb-whisper-medium   # Swedish-finetuned; `large` needs >6GB, don't
+  compute_type: int8               # ~1.6 GB weights; no Tensor Cores here anyway
+  device: cuda
+  language: sv
+  beam_size: 5
+  vad_filter: true
+  batch_size: 1
+  # Long meetings drift badly when each window is conditioned on the last.
+  condition_on_previous_text: false
+  word_timestamps: true
+  peak_vram_mb: 3400
+
+diarize:
+  pipeline: pyannote/speaker-diarization-3.1
+  device: cuda
+  min_speakers: null
+  max_speakers: null
+  merge_gap_s: 1.5
+  peak_vram_mb: 2600
+
+correct:
+  llm:
+    model_file: models/llm/Qwen3-8B-Q4_K_M.gguf
+    # Correction runs at 8k context, so more layers fit than in chat.
+    n_gpu_layers: 20
+    ctx_size: 8192
+    threads: 8
+    temperature: 0.25
+    top_p: 0.9
+    cache_type_k: q8_0
+    cache_type_v: q8_0
+    flash_attn: auto
+    enable_thinking: false
+    peak_vram_mb: 5200
+  chunk_chars: 3000
+  overlap_chars: 400
+  max_new_tokens: 2048
+  write_audit_log: true
+
+ingest:
+  vlm:
+    # Heaviest thing on a 6 GB card and entirely optional. Turn on only when a
+    # chart image has no underlying data to parse.
+    enabled: false
+    model_file: models/vlm/Qwen2-VL-2B-Instruct-Q4_K_M.gguf
+    mmproj_file: models/vlm/mmproj-Qwen2-VL-2B-Instruct-f16.gguf
+    n_gpu_layers: 99
+    ctx_size: 4096
+    peak_vram_mb: 3200
+  max_sheet_rows: 5000
+
+index:
+  embed_model: intfloat/multilingual-e5-base
+  embed_device: cpu     # zero VRAM, fast enough for this corpus size
+  embed_batch_size: 16
+  chunk_chars: 1200
+  chunk_overlap: 200
+  top_k: 6
+  peak_vram_mb: 0
+
+chat:
+  llm:
+    model_file: models/llm/Qwen3-8B-Q4_K_M.gguf
+    # Fewer layers on the GPU than the correction pass: at 32k context the KV
+    # cache is the expensive tenant, and only offloaded layers keep their KV
+    # in VRAM. 14/36 layers ≈ 2.0 GB weights + ~1.8 GB KV.
+    n_gpu_layers: 14
+    ctx_size: 32768
+    threads: 8
+    temperature: 0.2
+    top_p: 0.9
+    cache_type_k: q8_0
+    cache_type_v: q8_0
+    flash_attn: auto
+    enable_thinking: false
+    peak_vram_mb: 5400
+  host: 127.0.0.1
+  port: 8127
+  cache_reuse: 256
+  keep_slot: 0
+  max_answer_tokens: 1024
+  startup_timeout_s: 600
+  request_timeout_s: 900
+  debug_retrieval: false

@@ -1,0 +1,306 @@
+{
+  "audio": "meeting_sv.wav",
+  "sample_rate": 16000,
+  "duration": 265.73,
+  "speakers": [
+    "Anna",
+    "Erik",
+    "Johan"
+  ],
+  "utterances": [
+    {
+      "index": 0,
+      "speaker": "Anna",
+      "text": "Godmorgon allihopa, då kör vi igång. Det här är styrgruppsmötet för projekt Nordstjärnan, den tolfte februari.",
+      "start": 0.5,
+      "end": 7.954
+    },
+    {
+      "index": 1,
+      "speaker": "Anna",
+      "text": "Vi har tre punkter idag. Budgeten, tidplanen för lanseringen, och frågan om vi ska ta in externa konsulter.",
+      "start": 8.304,
+      "end": 15.664
+    },
+    {
+      "index": 2,
+      "speaker": "Erik",
+      "text": "Bra. Jag föreslår att vi börjar med budgeten, för den påverkar allt annat vi ska prata om.",
+      "start": 16.314,
+      "end": 22.259
+    },
+    {
+      "index": 3,
+      "speaker": "Anna",
+      "text": "Håller med. Johan, du har gått igenom siffrorna. Vad landar vi på?",
+      "start": 22.909,
+      "end": 27.634
+    },
+    {
+      "index": 4,
+      "speaker": "Johan",
+      "text": "Ja, alltså. Om ni tittar i budgetfilen jag skickade ut i går så ligger totalen på två miljoner fyrahundratusen kronor för hela året.",
+      "start": 28.284,
+      "end": 40.248
+    },
+    {
+      "index": 5,
+      "speaker": "Johan",
+      "text": "Den största posten är utveckling, den ligger på en miljon tvåhundratusen. Sedan har vi marknadsföring på sexhundratusen.",
+      "start": 40.598,
+      "end": 50.749
+    },
+    {
+      "index": 6,
+      "speaker": "Erik",
+      "text": "Vänta lite. Var det inte två miljoner tvåhundratusen förra gången vi pratade om det här?",
+      "start": 51.399,
+      "end": 57.739
+    },
+    {
+      "index": 7,
+      "speaker": "Johan",
+      "text": "Jo, det stämmer. Vi har lagt till tvåhundratusen för licenskostnader som vi missade i första versionen.",
+      "start": 58.389,
+      "end": 66.983
+    },
+    {
+      "index": 8,
+      "speaker": "Erik",
+      "text": "Okej, då förstår jag. Tack.",
+      "start": 67.633,
+      "end": 69.641
+    },
+    {
+      "index": 9,
+      "speaker": "Anna",
+      "text": "Och hur ser det ut mot förra året? Ligger vi över eller under?",
+      "start": 70.291,
+      "end": 74.088
+    },
+    {
+      "index": 10,
+      "speaker": "Johan",
+      "text": "Vi ligger tolv procent över förra året. Det mesta av ökningen är licenser och löner.",
+      "start": 74.738,
+      "end": 82.327
+    },
+    {
+      "index": 11,
+      "speaker": "Anna",
+      "text": "Okej. Då går vi vidare till tidplanen. Erik, du hade en oro här.",
+      "start": 82.977,
+      "end": 88.224
+    },
+    {
+      "index": 12,
+      "speaker": "Erik",
+      "text": "Ja. Vi hade satt lansering i andra kvartalet, men jag tror inte vi hinner. Testerna är inte klara och vi har fortfarande, eh, ganska många öppna buggar.",
+      "start": 88.874,
+      "end": 100.31
+    },
+    {
+      "index": 13,
+      "speaker": "Erik",
+      "text": "Om vi lanserar för tidigt så kommer vi att få tillbaka det i support, och det blir dyrare i slutänden.",
+      "start": 100.66,
+      "end": 107.301
+    },
+    {
+      "index": 14,
+      "speaker": "Anna",
+      "text": "Hur mycket tid behöver ni?",
+      "start": 107.951,
+      "end": 109.46
+    },
+    {
+      "index": 15,
+      "speaker": "Erik",
+      "text": "Realistiskt sett ett kvartal till. Alltså tredje kvartalet.",
+      "start": 110.11,
+      "end": 114.778
+    },
+    {
+      "index": 16,
+      "speaker": "Johan",
+      "text": "Det påverkar ju intäkterna. Vi hade räknat med att börja fakturera i juni.",
+      "start": 115.428,
+      "end": 121.898
+    },
+    {
+      "index": 17,
+      "speaker": "Anna",
+      "text": "Det gör det. Men jag tror Erik har rätt. En dålig lansering kostar mer än en sen lansering.",
+      "start": 122.548,
+      "end": 128.609
+    },
+    {
+      "index": 18,
+      "speaker": "Anna",
+      "text": "Vi beslutar att flytta lanseringen till tredje kvartalet. Är alla med på det?",
+      "start": 128.959,
+      "end": 133.428
+    },
+    {
+      "index": 19,
+      "speaker": "Erik",
+      "text": "Ja, från mitt håll.",
+      "start": 134.078,
+      "end": 135.437
+    },
+    {
+      "index": 20,
+      "speaker": "Johan",
+      "text": "Jag är med, även om jag inte gillar det. Jag vill att det noteras att intäktsprognosen då måste räknas om.",
+      "start": 136.087,
+      "end": 144.242
+    },
+    {
+      "index": 21,
+      "speaker": "Anna",
+      "text": "Noterat. Johan, kan du ta fram en ny prognos till senast den fjortonde mars?",
+      "start": 144.892,
+      "end": 150.267
+    },
+    {
+      "index": 22,
+      "speaker": "Johan",
+      "text": "Fjortonde mars, det går bra.",
+      "start": 150.917,
+      "end": 154.004
+    },
+    {
+      "index": 23,
+      "speaker": "Anna",
+      "text": "Bra. Då punkt tre, konsulterna.",
+      "start": 154.654,
+      "end": 157.603
+    },
+    {
+      "index": 24,
+      "speaker": "Erik",
+      "text": "Jag tycker vi ska ta in två externa utvecklare. Vi kommer inte ikapp annars, oavsett hur mycket vi flyttar lanseringen.",
+      "start": 158.253,
+      "end": 165.265
+    },
+    {
+      "index": 25,
+      "speaker": "Anna",
+      "text": "Jag är faktiskt tveksam till det. Vi har provat det tidigare och det tog nästan två månader innan de var produktiva.",
+      "start": 165.915,
+      "end": 172.638
+    },
+    {
+      "index": 26,
+      "speaker": "Erik",
+      "text": "Den här gången är det annorlunda. De har jobbat i vår kodbas förut, så upplärningen blir kortare.",
+      "start": 173.288,
+      "end": 179.185
+    },
+    {
+      "index": 27,
+      "speaker": "Anna",
+      "text": "Jag är inte övertygad. Min erfarenhet är att det saktar ner teamet på kort sikt, och det är kort sikt vi har problem med nu.",
+      "start": 179.835,
+      "end": 186.511
+    },
+    {
+      "index": 28,
+      "speaker": "Erik",
+      "text": "Men om vi inte gör något så flyttar vi lanseringen igen om tre månader. Det är den risken jag ser.",
+      "start": 187.161,
+      "end": 193.999
+    },
+    {
+      "index": 29,
+      "speaker": "Anna",
+      "text": "Jag hör vad du säger, men jag är inte redo att besluta om det idag. Vi tar upp det igen nästa möte.",
+      "start": 194.649,
+      "end": 200.396
+    },
+    {
+      "index": 30,
+      "speaker": "Erik",
+      "text": "Okej. Jag vill ändå ha antecknat att jag förordar att vi tar in dem nu.",
+      "start": 201.046,
+      "end": 205.888
+    },
+    {
+      "index": 31,
+      "speaker": "Anna",
+      "text": "Det antecknas.",
+      "start": 206.538,
+      "end": 207.989
+    },
+    {
+      "index": 32,
+      "speaker": "Johan",
+      "text": "En sak till om underlaget. I kvartalsrapporten, på sidan tre, står kundnöjdheten. Den siffran bör vi ha med när vi diskuterar lansering.",
+      "start": 208.639,
+      "end": 220.376
+    },
+    {
+      "index": 33,
+      "speaker": "Anna",
+      "text": "Bra påpekande. Vad står det där?",
+      "start": 221.026,
+      "end": 223.534
+    },
+    {
+      "index": 34,
+      "speaker": "Johan",
+      "text": "Sjuttioåtta procent i fjärde kvartalet. Det är ganska bra, men det är en nedgång från kvartalet innan.",
+      "start": 224.184,
+      "end": 233.798
+    },
+    {
+      "index": 35,
+      "speaker": "Erik",
+      "text": "Och det är precis därför jag inte vill lansera något halvfärdigt.",
+      "start": 234.448,
+      "end": 238.384
+    },
+    {
+      "index": 36,
+      "speaker": "Anna",
+      "text": "Okej. Då sammanfattar jag. Budgeten är två miljoner fyrahundratusen kronor och den är godkänd.",
+      "start": 239.034,
+      "end": 245.257
+    },
+    {
+      "index": 37,
+      "speaker": "Anna",
+      "text": "Lanseringen flyttas till tredje kvartalet. Johan tar fram ny intäktsprognos till den fjortonde mars.",
+      "start": 245.607,
+      "end": 251.771
+    },
+    {
+      "index": 38,
+      "speaker": "Anna",
+      "text": "Konsultfrågan bordläggs till nästa möte. Något mer innan vi avslutar?",
+      "start": 252.121,
+      "end": 257.009
+    },
+    {
+      "index": 39,
+      "speaker": "Johan",
+      "text": "Nej, inget från mig.",
+      "start": 257.659,
+      "end": 259.797
+    },
+    {
+      "index": 40,
+      "speaker": "Erik",
+      "text": "Inte jag heller.",
+      "start": 260.447,
+      "end": 261.689
+    },
+    {
+      "index": 41,
+      "speaker": "Anna",
+      "text": "Tack allihopa, då ses vi om två veckor.",
+      "start": 262.339,
+      "end": 265.23
+    }
+  ]
+}

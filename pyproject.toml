@@ -1,0 +1,86 @@
+[project]
+name = "meai"
+version = "0.1.0"
+description = "Fully local Swedish meeting transcription, diarization and Q&A pipeline"
+requires-python = ">=3.11,<3.13"
+
+dependencies = [
+    # --- stage 1: transcription -------------------------------------------
+    "faster-whisper>=1.1.0",
+    "ctranslate2>=4.5.0",
+    # CTranslate2 dlopens cuBLAS and cuDNN at runtime rather than linking them.
+    # Shipping them as wheels keeps everything in-folder on Windows and makes
+    # the container self-contained on Linux (see docker/entrypoint.sh, which
+    # adds them to LD_LIBRARY_PATH).
+    "nvidia-cublas-cu12>=12.4.0 ; platform_system != 'Darwin'",
+    "nvidia-cudnn-cu12>=9.1.0 ; platform_system != 'Darwin'",
+
+    # --- stage 2: diarization ---------------------------------------------
+    "torch>=2.7.0",
+    "torchaudio>=2.7.0",
+    "pyannote.audio>=3.3.2",
+
+    # --- stage 4: document ingestion --------------------------------------
+    "pymupdf>=1.24.0",
+    "openpyxl>=3.1.0",
+    "pandas>=2.2.0",
+
+    # --- stage 5: indexing -------------------------------------------------
+    "sentence-transformers>=3.0.0",
+    "sqlite-vec>=0.1.6",
+
+    # --- plumbing ----------------------------------------------------------
+    "pyyaml>=6.0",
+    "httpx>=0.27.0",
+    "nvidia-ml-py>=12.560.30",
+    "tqdm>=4.66.0",
+]
+
+[project.optional-dependencies]
+# Only needed to regenerate the test fixtures; not needed to run the pipeline.
+fixtures = [
+    "piper-tts>=1.3.0",
+    "reportlab>=4.2.0",
+    "matplotlib>=3.9.0",
+    "numpy>=1.26.0",
+    "soundfile>=0.12.1",
+]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-timeout>=2.3.0",
+    "jiwer>=3.0.4",
+]
+
+[project.scripts]
+meai = "meai.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/meai"]
+
+# --- uv ------------------------------------------------------------------
+# Blackwell (sm_120, the 5070 Ti) needs cu128 wheels; cu128 also still ships
+# sm_75 kernels, which is what the GTX 1660 Super target needs. One index
+# serves both machines.
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu128" }
+torchaudio = { index = "pytorch-cu128" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+markers = [
+    "slow: needs a real model load (minutes, not seconds)",
+    "gpu: requires a CUDA device",
+    "needs_hf_token: requires HF_TOKEN with pyannote gated-model access",
+    "needs_llm: requires the chat GGUF and vendored llama-server",
+]
+timeout = 1800

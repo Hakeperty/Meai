@@ -1,0 +1,386 @@
+{
+  "audio": "C:\\Users\\harry\\Projects\\Meai-meet-ai\\data\\fixtures\\meeting_sv.wav",
+  "duration": 265.73,
+  "speakers": [
+    "SPEAKER_00",
+    "SPEAKER_01",
+    "SPEAKER_02"
+  ],
+  "blocks": [
+    {
+      "speaker": "SPEAKER_00",
+      "label": "Speaker 1",
+      "start": 0.5,
+      "end": 15.664,
+      "text": "Godmorgon allihopa, då kör vi igång. Det här är styrgruppsmötet för projekt Nordstjärnan, den tolfte februari. Vi har tre punkter idag. budjeten, tidplanen för lanseringen, och frågan om vi ska ta in externa konsulter.",
+      "segment_ids": [
+        0,
+        1
+      ]
+    },
+    {
+      "speaker": "SPEAKER_01",
+      "label": "Speaker 2",
+      "start": 16.314,
+      "end": 22.259,
+      "text": "Bra. Jag föreslår att vi börjar med budjeten, för den påverkar allt annat vi ska prata om.",
+      "segment_ids": [
+        2
+      ]
+    },
+    {
+      "speaker": "SPEAKER_00",
+      "label": "Speaker 1",
+      "start": 22.909,
+      "end": 27.634,
+      "text": "Håller med. Johan, du har gått igenom siffrorna. Vad landar vi på?",
+      "segment_ids": [
+        3
+      ]
+    },
+    {
+      "speaker": "SPEAKER_02",
+      "label": "Speaker 3",
+      "start": 28.284,
+      "end": 50.749,
+      "text": "Ja, alltså. Om ni tittar i budgetfilen jag skickade ut i går så ligger totalen på två miljoner fyrahundratusen kronor för hela året. Den största posten är utveckling, den ligger på en miljon tvåhundratusen. Sedan har vi marknadsföring på sexhundratusen.",
+      "segment_ids": [
+        4,
+        5
+      ]
+    },
+    {
+      "speaker": "SPEAKER_01",
+      "label": "Speaker 2",
+      "start": 51.399,
+      "end": 57.739,
+      "text": "Vänta lite. Var det inte två miljoner tvåhundratusen förra gången vi pratade om det här?",
+      "segment_ids": [
+        6
+      ]
+    },
+    {
+      "speaker": "SPEAKER_02",
+      "label": "Speaker 3",
+      "start": 58.389,
+      "end": 66.983,
+      "text": "Jo, det stämmer. Vi har lagt till tvåhundratusen för licens kostnader som vi missade i första versionen.",
+      "segment_ids": [
+        7
+      ]
+    },
+    {
+      "speaker": "SPEAKER_01",
+      "label": "Speaker 2",
+      "start": 67.633,
+      "end": 69.641,
+      "text": "Okej, då förstår jag. Tack.",
+      "segment_ids": [
+        8
+      ]
+    },
+    {
+      "speaker": "SPEAKER_00",
+      "label": "Speaker 1",
+      "start": 70.291,
+      "end": 74.088,
+      "text": "Och hur ser det ut mot förra året? Ligger vi över eller under?",
+      "segment_ids": [
+        9
+      ]
+    },
+    {
+      "speaker": "SPEAKER_02",
+      "label": "Speaker 3",
+      "start": 74.738,
+      "end": 82.327,
+      "text": "Vi ligger tolv procent över förra året. Det mesta av ökningen är licenser och löner.",
+      "segment_ids": [
+        10
+      ]
+    },
+    {
+      "speaker": "SPEAKER_00",
+      "label": "Speaker 1",
+      "start": 82.977,
+      "end": 88.224,
+      "text": "Okej. Då går vi vidare till tidplanen. Erik, du hade en oro här.",
+      "segment_ids": [
+        11
+      ]
+    },
+    {
+      "speaker": "SPEAKER_01",
+      "label": "Speaker 2",
+      "start": 88.874,
+      "end": 107.301,
+      "text": "Ja. Vi hade satt lansering i andra kvartallet, men jag tror inte vi hinner. Testerna är inte klara och vi har fortfarande, eh, ganska många öppna buggar. Om vi lanserar för tidigt så kommer vi att få tillbaka det i support, och det blir dyrare i slutänden.",
+      "segment_ids": [
+        12,
+        13
+      ]
+    },
+    {
+      "speaker": "SPEAKER_00",
+      "label": "Speaker 1",
+      "start": 107.951,
+      "end": 109.46,
+      "text": "Hur mycket tid behöver ni?",
+      "segment_ids": [
+        14
+      ]
+    },
+    {
+      "speaker": "SPEAKER_01",
+      "label": "Speaker 2",
+      "start": 110.11,
+      "end": 114.778,
+      "text": "Realistiskt sett ett kvartal till. Alltså tredje kvartallet.",
+      "segment_ids": [
+        15
+      ]
+    },
+    {
+      "speaker": "SPEAKER_02",
+      "label": "Speaker 3",
+      "start": 115.428,
+      "end": 121.898,
+      "text": "Det påverkar ju intäkterna. Vi hade räknat med att börja fakturera i juni.",
+      "segment_ids": [
+        16
+      ]
+    },
+    {
+      "speaker": "SPEAKER_00",
+      "label": "Speaker 1",
+      "start": 122.548,
+      "end": 133.428,
+      "text": "Det gör det. Men jag tror Erik har rätt. En dålig lansering kostar mer än en sen lansering. Vi beslutar att flytta lanseringen till tredje kvartallet. Är alla med på det?",
+      "segment_ids": [
+        17,
+        18
+      ]
+    },
+    {
+      "speaker": "SPEAKER_01",
+      "label": "Speaker 2",
+      "start": 134.078,
+      "end": 135.437,
+      "text": "Ja, från mitt håll.",
+      "segment_ids": [
+        19
+      ]
+    },
+    {
+      "speaker": "SPEAKER_02",
+      "label": "Speaker 3",
+      "start": 136.087,
+      "end": 144.242,
+      "text": "Jag är med, även om jag inte gillar det. Jag vill att det noteras att intäktsprognosen då måste räknas om.",
+      "segment_ids": [
+        20
+      ]
+    },
+    {
+      "speaker": "SPEAKER_00",
+      "label": "Speaker 1",
+      "start": 144.892,
+      "end": 150.267,
+      "text": "Noterat. Johan, kan du ta fram en ny prognos till senast den fjortonde mars?",
+      "segment_ids": [
+        21
+      ]
+    },
+    {
+      "speaker": "SPEAKER_02",
+      "label": "Speaker 3",
+      "start": 150.917,
+      "end": 154.004,
+      "text": "Fjortonde mars, det går bra.",
+      "segment_ids": [
+        22
+      ]
+    },
+    {
+      "speaker": "SPEAKER_00",
+      "label": "Speaker 1",
+      "start": 154.654,
+      "end": 157.603,
+      "text": "Bra. Då punkt tre, konsulterna.",
+      "segment_ids": [
+        23
+      ]
+    },
+    {
+      "speaker": "SPEAKER_01",
+      "label": "Speaker 2",
+      "start": 158.253,
+      "end": 165.265,
+      "text": "Jag tycker vi ska ta in två externa utvecklare. Vi kommer inte ikapp annars, oavsett hur mycket vi flyttar lanseringen.",
+      "segment_ids": [
+        24
+      ]
+    },
+    {
+      "speaker": "SPEAKER_00",
+      "label": "Speaker 1",
+      "start": 165.915,
+      "end": 172.638,
+      "text": "Jag är faktiskt tveksam till det. Vi har provat det tidigare och det tog nästan två månader innan de var produktiva.",
+      "segment_ids": [
+        25
+      ]
+    },
+    {
+      "speaker": "SPEAKER_01",
+      "label": "Speaker 2",
+      "start": 173.288,
+      "end": 179.185,
+      "text": "Den här gången är det annorlunda. De har jobbat i vår kodbas förut, så upplärningen blir kortare.",
+      "segment_ids": [
+        26
+      ]
+    },
+    {
+      "speaker": "SPEAKER_00",
+      "label": "Speaker 1",
+      "start": 179.835,
+      "end": 186.511,
+      "text": "Jag är inte övertygad. Min erfarenhet är att det saktar ner teamet på kort sikt, och det är kort sikt vi har problem med nu.",
+      "segment_ids": [
+        27
+      ]
+    },
+    {
+      "speaker": "SPEAKER_01",
+      "label": "Speaker 2",
+      "start": 187.161,
+      "end": 193.999,
+      "text": "Men om vi inte gör något så flyttar vi lanseringen igen om tre månader. Det är den risken jag ser.",
+      "segment_ids": [
+        28
+      ]
+    },
+    {
+      "speaker": "SPEAKER_00",
+      "label": "Speaker 1",
+      "start": 194.649,
+      "end": 200.396,
+      "text": "Jag hör vad du säger, men jag är inte redo att besluta om det idag. Vi tar upp det igen nästa möte.",
+      "segment_ids": [
+        29
+      ]
+    },
+    {
+      "speaker": "SPEAKER_01",
+      "label": "Speaker 2",
+      "start": 201.046,
+      "end": 205.888,
+      "text": "Okej. Jag vill ändå ha antecknat att jag förordar att vi tar in dem nu.",
+      "segment_ids": [
+        30
+      ]
+    },
+    {
+      "speaker": "SPEAKER_00",
+      "label": "Speaker 1",
+      "start": 206.538,
+      "end": 207.989,
+      "text": "Det antecknas.",
+      "segment_ids": [
+        31
+      ]
+    },
+    {
+      "speaker": "SPEAKER_02",
+      "label": "Speaker 3",
+      "start": 208.639,
+      "end": 220.376,
+      "text": "En sak till om underlaget. I kvartalsrapporten, på sidan tre, står kund nöjdheten. Den siffran bör vi ha med när vi diskuterar lansering.",
+      "segment_ids": [
+        32
+      ]
+    },
+    {
+      "speaker": "SPEAKER_00",
+      "label": "Speaker 1",
+      "start": 221.026,
+      "end": 223.534,
+      "text": "Bra påpekande. Vad står det där?",
+      "segment_ids": [
+        33
+      ]
+    },
+    {
+      "speaker": "SPEAKER_02",
+      "label": "Speaker 3",
+      "start": 224.184,
+      "end": 233.798,
+      "text": "Sjuttioåtta procent i fjärde kvartallet. Det är ganska bra, men det är en nedgång från kvartallet innan.",
+      "segment_ids": [
+        34
+      ]
+    },
+    {
+      "speaker": "SPEAKER_01",
+      "label": "Speaker 2",
+      "start": 234.448,
+      "end": 238.384,
+      "text": "Och det är precis därför jag inte vill lansera något halvfärdigt.",
+      "segment_ids": [
+        35
+      ]
+    },
+    {
+      "speaker": "SPEAKER_00",
+      "label": "Speaker 1",
+      "start": 239.034,
+      "end": 257.009,
+      "text": "Okej. Då sammanfattar jag. budjeten är två miljoner fyrahundratusen kronor och den är godkänd. Lanseringen flyttas till tredje kvartallet. Johan tar fram ny intekts prognos till den fjortonde mars. Konsultfrågan bordläggs till nästa möte. Något mer innan vi avslutar?",
+      "segment_ids": [
+        36,
+        37,
+        38
+      ]
+    },
+    {
+      "speaker": "SPEAKER_02",
+      "label": "Speaker 3",
+      "start": 257.659,
+      "end": 259.797,
+      "text": "Nej, inget från mig.",
+      "segment_ids": [
+        39
+      ]
+    },
+    {
+      "speaker": "SPEAKER_01",
+      "label": "Speaker 2",
+      "start": 260.447,
+      "end": 261.689,
+      "text": "Inte jag heller.",
+      "segment_ids": [
+        40
+      ]
+    },
+    {
+      "speaker": "SPEAKER_00",
+      "label": "Speaker 1",
+      "start": 262.339,
+      "end": 265.23,
+      "text": "Tack allihopa, då ses vi om två veckor.",
+      "segment_ids": [
+        41
+      ]
+    }
+  ],
+  "meta": {
+    "source": "ground truth fixture, not pyannote",
+    "speaker_names": {
+      "SPEAKER_00": "Anna",
+      "SPEAKER_01": "Erik",
+      "SPEAKER_02": "Johan"
+    },
+    "injected_errors": 12
+  }
+}
