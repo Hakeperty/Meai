@@ -120,16 +120,23 @@ System RAM
 The trade is direct: **push layers onto the GPU to spend less RAM**, until you
 run out of VRAM instead.
 
-| Container RAM | `chat.llm.n_gpu_layers` | `ctx_size` | Works on |
-|---|---|---|---|
-| 6 GB | 20 | 16384 | 6 GB VRAM, tight |
-| **8 GB (floor)** | **14** | **32768** | 6 GB VRAM — the shipped default |
-| 12 GB (recommended) | 14 | 32768 | comfortable |
-| 16 GB+ | 8 | 65536 | longer meetings in context |
-| < 6 GB | — | — | not viable; raise the limit |
+| Container RAM | `chat.llm.n_gpu_layers` | `ctx_size` | RAM used | VRAM used |
+|---|---|---|---|---|
+| 6 GB | 22 | 32768 | ~4.2 GB | ~4.0 GB |
+| **8 GB (floor)** | **14** | **32768** | ~5.7 GB | ~2.3 GB (measured) |
+| 12 GB (recommended) | 14 | 32768 | ~5.7 GB | ~2.3 GB |
+| 16 GB+ | 8 | 65536 | ~9 GB | ~2.5 GB |
+| < 6 GB | — | — | not viable; raise the limit | |
 
-Under 8 GB you can also drop `chat.llm.ctx_size` to 16384, which halves the KV
-cache — at the cost of only holding about a 2-hour meeting in context.
+Two things to note. First, the shipped default (`n_gpu_layers: 14`) is
+deliberately conservative: it measured at 2 340 MB on a 5 600 MB budget, so
+there is real headroom to raise it on a 6 GB card for more speed — the cost of
+being wrong here is an OOM on someone else's machine, so the default errs low.
+Second, dropping `ctx_size` to 16384 halves the KV cache in both RAM and VRAM,
+at the cost of only holding roughly a 2-hour meeting in context.
+
+`meai doctor` computes the best split for *your* actual limits and prints a
+concrete suggestion when the configured one does not fit.
 
 ### The failure mode to recognise
 
